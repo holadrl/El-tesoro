@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen: El Laberinto de Luz</title>
+    <style>
+        /* Requisito 1: Fondo completamente negro */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            cursor: none; /* Ocultamos el cursor real para usar la linterna */
+        }
+
+        /* Identidad del Alumno */
+        #header-name {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: rgba(255, 255, 255, 0.3); /* Tenue para no arruinar el juego */
+            z-index: 100;
+        }
+
+        /* Requisito: Efecto Linterna con gradiente radial */
+        #flashlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Permite hacer clic a través de la capa */
+            background: radial-gradient(
+                circle 100px at var(--x) var(--y),
+                transparent 0%,
+                rgba(0, 0, 0, 0.95) 100%
+            );
+            z-index: 10;
+        }
+
+        /* El Tesoro */
+        #treasure {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            z-index: 5;
+            display: block;
+        }
+
+        /* Feedback de Victoria */
+        #victory-screen {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 20;
+        }
+
+        #victory-screen h1 {
+            font-size: 3rem;
+            color: #f1c40f;
+            text-shadow: 0 0 10px gold;
+        }
+
+        #victory-screen img {
+            width: 300px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header-name">Alumno: TU NOMBRE AQUÍ</div>
+
+    <div id="flashlight"></div>
+
+    <img src="tesoro.png" id="treasure" alt="Tesoro">
+
+    <div id="victory-screen">
+        <h1>¡Nivel Hacker Superado!</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXByeXp6bm9icXp6bm9icXp6bm9icXp6bm9icXp6bm9icXomZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/26tOZ42Mg6pbMUPHW/giphy.gif" alt="Celebración">
+    </div>
+
+    <script>
+        const flashlight = document.getElementById('flashlight');
+        const treasure = document.getElementById('treasure');
+        const victoryScreen = document.getElementById('victory-screen');
+
+        // Lógica de movimiento de linterna (mousemove)
+        window.addEventListener('mousemove', (e) => {
+            flashlight.style.setProperty('--x', e.clientX + 'px');
+            flashlight.style.setProperty('--y', e.clientY + 'px');
+        });
+
+        // Lógica del Juego: Posición aleatoria del tesoro
+        function moveTreasure() {
+            const maxX = window.innerWidth - 100;
+            const maxY = window.innerHeight - 100;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            treasure.style.left = randomX + 'px';
+            treasure.style.top = randomY + 'px';
+        }
+
+        // Ejecutar al cargar
+        moveTreasure();
+
+        // Lógica de ganar: Al hacer clic en el tesoro
+        treasure.addEventListener('click', () => {
+            // Requisito: Al ganar la pantalla debe iluminarse por completo
+            flashlight.style.display = 'none';
+            treasure.style.display = 'none';
+            document.body.style.backgroundColor = '#1a1a1a'; // Color ligeramente gris para ver el contenido
+            document.body.style.cursor = 'default';
+            
+            // Requisito: Mostrar mensaje y GIF
+            victoryScreen.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
